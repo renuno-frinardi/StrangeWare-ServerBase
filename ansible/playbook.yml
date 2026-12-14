@@ -1,0 +1,24 @@
+---
+- name: Debian Server Config
+  hosts: homeserver
+  become: true
+
+  tasks:
+      - name: Update apt cache and default tools
+        ansible.builtin.apt:
+            update_cache: yes
+            name:
+                - ufw
+                - lm-sensors
+                - git
+                - curl
+                - nvim
+            state: present
+
+      - name: Memastikan adanya folder stacks pada root system
+        ansible.builtin.file:
+            path: /opt/stacks
+            state: directory
+            owner: strangelove
+            group: strangelove
+            mode: '0755'
