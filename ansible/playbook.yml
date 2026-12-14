@@ -12,7 +12,7 @@
                 - lm-sensors
                 - git
                 - curl
-                - nvim
+                - neovim
             state: present
 
       - name: Memastikan adanya folder stacks pada root system
