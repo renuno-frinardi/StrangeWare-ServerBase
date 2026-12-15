@@ -50,7 +50,7 @@
           - "443"
 
       - name: Create Docker network Proxy
-        community.general.docker_network:
+        community.docker.docker_network:
             name: proxy-net
             driver: bridge
             state: present
@@ -83,7 +83,7 @@
         notify: Restart Caddy
 
       - name: Run Caddy
-        community.general.docker_compose_v2:
+        community.docker.docker_compose_v2:
             project_src: /opt/stacks/caddy
             state: present
 
@@ -123,7 +123,7 @@
         register: obsidian_env
 
       - name: Run Obsidian (if .env exist and ready)
-        community.general.docker_compose_v2:
+        community.docker.docker_compose_v2:
             project_src: /opt/stacks/obsidian
             state: present
         when: obsidian_env.stat.exists
@@ -135,6 +135,6 @@
             state: restarted
 
       - name: Restart Caddy
-        community.general.docker_compose_v2:
+        community.docker.docker_compose_v2:
             project_src: /opt/stacks/caddy
             state: restarted
