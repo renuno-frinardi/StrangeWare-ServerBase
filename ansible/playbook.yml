@@ -22,3 +22,18 @@
             owner: strangelove
             group: strangelove
             mode: '0755'
+
+      - name: Melakukan copy config power management (laptop)
+        ansible.builtin.copy:
+            src: files/logind.conf
+            dest: /etc/systemd/logind.conf
+            owner: root
+            group: root
+            mode: '0644'
+        notify: Restart logind
+
+  handlers:
+      - name: Restart logind
+        ansible.builtin.systemd:
+            name: systemd-logind
+            state: restarted
