@@ -38,6 +38,13 @@
             mode: '0644'
         notify: Restart logind
 
+      - name: Killing Apache2 service
+        ansible.builtin.systemd:
+            name: apache2
+            state: stopped
+            enabled: no
+            ignore_errors: yes
+
       # Part 2: Setup UFW dan Network Docker
       - name: Allow HTTP and HTTPS from lan in UFW
         community.general.ufw:
