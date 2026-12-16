@@ -9,6 +9,7 @@ services:
       - "443:443/udp"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - /srv/logseq/public:/srv/logseq/public:ro
       - caddy_data:/data
       - caddy_config:/config
     networks:
