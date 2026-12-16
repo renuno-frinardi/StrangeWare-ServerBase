@@ -1,0 +1,7 @@
+services:
+  logseq-builder:
+    build: .
+    container_name: logseq-builder
+    volumes:
+      - /srv/logseq/public:/out
+    restart: "no"
