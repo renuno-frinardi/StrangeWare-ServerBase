@@ -1,0 +1,37 @@
+services:
+  dashboard-frontend:
+    image: ghcr.io/renuno-frinardi/strangeware-dashboard-frontend:${DASHBOARD_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      SW_API_URL: http://dashboard-backend:8080
+    depends_on:
+      - dashboard-backend
+    networks:
+      - proxy-net
+      - dashboard-net
+
+  dashboard-backend:
+    image: ghcr.io/renuno-frinardi/strangeware-dashboard-backend:${DASHBOARD_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    uts: host
+    environment:
+      SW_API_HOST: 0.0.0.0
+      SW_PORT: "8080"
+      HOST_ROOT: /host
+      HOST_PROC: /host/proc
+      HOST_ETC: /host/etc
+      TZ: ${DASHBOARD_TZ:-Asia/Jakarta}
+    volumes:
+      - /:/host:ro
+      - dashboard_data:/data
+    networks:
+      - dashboard-net
+
+volumes:
+  dashboard_data:
+
+networks:
+  proxy-net:
+    external: true
+  dashboard-net:
+    internal: true
