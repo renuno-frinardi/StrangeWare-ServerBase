@@ -61,6 +61,8 @@
         loop:
             - /opt/stacks/caddy
             - /opt/stacks/dashboard
+            - /opt/stacks/trilium
+            - /srv/trilium/data
 
       # Part 4: Setup and Run Dashboard
       - name: Copy Dashboard Compose file to server
@@ -76,7 +78,21 @@
             project_src: /opt/stacks/dashboard
             state: present
 
-      # Part 5: Setup and Run Caddy
+      # Part 5: Setup and Run Trilium
+      - name: Copy Trilium Compose file to server
+        ansible.builtin.copy:
+          src: "../stacks/trilium/docker-compose.yml"
+          dest: "/opt/stacks/trilium/docker-compose.yml"
+          owner: strangelove
+          group: strangelove
+          mode: '0644'
+
+      - name: Run Trilium
+        community.docker.docker_compose_v2:
+          project_src: /opt/stacks/trilium
+          state: present
+
+      # Part 6: Setup and Run Caddy
       - name: Copy Caddy config file to server
         ansible.builtin.copy:
           src: "../stacks/caddy/{{ item }}"
