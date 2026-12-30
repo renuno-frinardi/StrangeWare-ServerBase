@@ -16,8 +16,10 @@ The structure of the project are devided into ansible task setup and stacks of t
 │   └── playbook.yml      # Task setup for each services and server config
 ├── README.md
 └── stacks                # docker-compose setup for each services
-    └── caddy
-        ├── Caddyfile
+    ├── caddy
+    │   ├── Caddyfile
+    │   └── docker-compose.yml
+    └── dashboard
         └── docker-compose.yml
 ```
 
