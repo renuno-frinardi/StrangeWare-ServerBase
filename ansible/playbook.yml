@@ -50,7 +50,7 @@
             driver: bridge
             state: present
 
-      # Part 3: Membuat direktori stacks di dalam system
+      # Part 3: Create stacks directory inside system
       - name: Create Stacks Directory
         ansible.builtin.file:
             path: "{{ item }}"
@@ -60,8 +60,23 @@
             mode: '0755'
         loop:
             - /opt/stacks/caddy
+            - /opt/stacks/dashboard
 
-      # Part 4: Setup and Run Caddy
+      # Part 4: Setup and Run Dashboard
+      - name: Copy Dashboard Compose file to server
+        ansible.builtin.copy:
+          src: ../stacks/dashboard/docker-compose.yml
+          dest: /opt/stacks/dashboard/docker-compose.yml
+          owner: strangelove
+          group: strangelove
+          mode: '0644'
+
+      - name: Run Dashboard
+        community.docker.docker_compose_v2:
+            project_src: /opt/stacks/dashboard
+            state: present
+
+      # Part 5: Setup and Run Caddy
       - name: Copy Caddy config file to server
         ansible.builtin.copy:
           src: "../stacks/caddy/{{ item }}"
