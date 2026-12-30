@@ -1,0 +1,16 @@
+services:
+  trilium:
+    image: triliumnext/trilium:latest
+    container_name: trilium
+    restart: unless-stopped
+    environment:
+      - TRILIUM_DATE_DIR=/home/node/trilium-data
+      - TZ=Asia/Jakarta
+    volumes:
+      - /srv/trilium/data:/home/node/trilium-data
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true
