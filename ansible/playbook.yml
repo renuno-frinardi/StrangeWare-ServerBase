@@ -85,14 +85,22 @@
           group: strangelove
           mode: '0644'
         loop:
+            - Dockerfile
             - docker-compose.yml
             - Caddyfile
         notify: Restart Caddy
 
-      - name: Run Caddy
+      - name: Check .env for DuckDNS token
+        ansible.builtin.stat:
+          path: /opt/stacks/caddy/.env
+        register: caddy_env
+
+      - name: Run Caddy (if env ready)
         community.docker.docker_compose_v2:
             project_src: /opt/stacks/caddy
+            build: policy
             state: present
+        when: caddy_env.stat.exists
 
   handlers:
       - name: Restart logind
@@ -103,4 +111,7 @@
       - name: Restart Caddy
         community.docker.docker_compose_v2:
             project_src: /opt/stacks/caddy
+            build: always
+            recreate: always
             state: restarted
+        when: caddy_env.stat.exists
