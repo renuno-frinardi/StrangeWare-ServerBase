@@ -1,9 +1,9 @@
 # Local access to Caddy Reverse Proxy
 http://192.168.100.22 {
-    respond "StrangeWare is Still In Progress, No Service is available yet" 200
+    reverse_proxy dashboard-frontend:3000
 }
 
 # Remote access via TailScale to Caddy Reverse Proxy
 http://100.106.215.45 http://debhome-server {
-    respond "StrangeWare is Still In Progress, No Service is available yet" 200
+    reverse_proxy dashboard-frontend:3000
 }
