@@ -61,6 +61,7 @@
         loop:
             - /opt/stacks/caddy
             - /opt/stacks/dashboard
+            - /opt/stacks/ollama
             - /opt/stacks/trilium
             - /srv/trilium/data
 
@@ -92,7 +93,21 @@
           project_src: /opt/stacks/trilium
           state: present
 
-      # Part 6: Setup and Run Caddy
+      # Part 6: Setup and Run LLM
+      - name: Copy docker-compose.yml Ollama ke server
+        ansible.builtin.copy:
+          src: "../stacks/ollama/docker-compose.yml"
+          dest: "/opt/stacks/ollama/docker-compose.yml"
+          owner: strangelove
+          group: strangelove
+          mode: '0644'
+
+      - name: Jalankan stack Ollama
+        community.docker.docker_compose_v2:
+          project_src: /opt/stacks/ollama
+          state: present
+
+      # Part 7: Setup and Run Caddy
       - name: Copy Caddy config file to server
         ansible.builtin.copy:
           src: "../stacks/caddy/{{ item }}"
