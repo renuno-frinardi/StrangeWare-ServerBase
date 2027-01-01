@@ -24,6 +24,11 @@
         respond "Unauthorized" 401
     }
 
+    @file host files.strangeware.duckdns.org
+    handle @file {
+        reverse_proxy filebrowser:80
+    }
+
     handle {
         respond "Service was not found" 404
     }
