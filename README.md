@@ -26,12 +26,17 @@ The structure of the project are devided into ansible task setup and stacks of t
     ├── filebrowser
     │   ├── config.yaml
     │   └── docker-compose.yml
+    ├── freshrss
+    │   └── docker-compose.yml
     ├── .gitkeep
     ├── kavita
     │   └── docker-compose.yml
     ├── ollama
     │   ├── docker-compose.yml
     │   └── .example.env
+    ├── overleaf
+    │   ├── docker-compose.yml
+    │   └── .env.example
     ├── qbittorrent
     │   └── docker-compose.yml
     ├── soulseek
@@ -43,7 +48,7 @@ The structure of the project are devided into ansible task setup and stacks of t
 
 ## What services that are available?
 
-So far there are 8 services configured in this server setup, they are: Caddy, Homemade server Dashboard, Filebrowser Quantum, Ollama, QBittorrent, soulseek, kavita, and Trilium
+So far there are 10 services configured in this server setup, they are: Caddy, Homemade server Dashboard, Filebrowser Quantum, Ollama, QBittorrent, soulseek, kavita, freshrss, local overleaf, and Trilium
 
 ## Installation
 
