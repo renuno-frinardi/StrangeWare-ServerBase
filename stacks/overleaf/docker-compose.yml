@@ -1,0 +1,67 @@
+services:
+  overleaf:
+    image: sharelatex/sharelatex:latest
+    container_name: overleaf
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      - overleaf-mongo
+      - overleaf-redis
+    environment:
+      - OVERLEAF_APP_NAME=StrangeWare Overleaf
+      - OVERLEAF_SITE_URL=https://latex.strangeware.duckdns.org
+      - OVERLEAF_MONGO_URL=mongodb://overleaf-mongo:27017/sharelatex?replicaSet=rs0
+      - OVERLEAF_REDIS_HOST=overleaf-redis
+      - REDIS_HOST=overleaf-redis
+      - OVERLEAF_BEHIND_PROXY=true
+      - OVERLEAF_SECURE_COOKIE=true
+      - ENABLED_LINKED_FILE_TYPES=project_file,project_output_file
+      - ENABLE_CONVERSIONS=true
+    volumes:
+      - /srv/overleaf/data:/var/lib/overleaf
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+    networks:
+      - proxy-net
+      - overleaf-internal
+
+  overleaf-mongo:
+    image: mongo:8.0
+    container_name: overleaf-mongo
+    restart: unless-stopped
+    command: ["--replSet", "rs0"]
+    volumes:
+      - overleaf_mongo_data:/data/db
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    networks:
+      - overleaf-internal
+
+  overleaf-redis:
+    image: redis:7-alpine
+    container_name: overleaf-redis
+    restart: unless-stopped
+    volumes:
+      - overleaf_redis_data:/data
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    networks:
+      - overleaf-internal
+
+volumes:
+  overleaf_mongo_data:
+  overleaf_redis_data:
+
+networks:
+  proxy-net:
+    external: true
+  overleaf-internal:
+    driver: bridge
