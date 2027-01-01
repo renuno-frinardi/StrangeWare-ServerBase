@@ -66,8 +66,13 @@
             - /opt/stacks/filebrowser
             - /opt/stacks/qbittorrent
             - /opt/stacks/slskd
-            - /srv/slskd/app
+            - /opt/stacks/freshrss
             - /opt/stacks/kavita/
+            - /opt/stacks/overleaf
+            - /srv/overleaf/data
+            - /srv/slskd/app
+            - /srv/freshrss/data
+            - /srv/freshrss/extensions
             - /srv/kavita/config
             - /srv/qbittorrent/config
             - /srv/filebrowser/data
@@ -187,7 +192,35 @@
           project_src: /opt/stacks/kavita
           state: present
 
-      # Part 11: Setup and Run Caddy
+      # Part 11: Setup and Run FreshRSS
+      - name: Copy docker-compose.yml FreshRSS to server
+        ansible.builtin.copy:
+          src: "../stacks/freshrss/docker-compose.yml"
+          dest: "/opt/stacks/freshrss/docker-compose.yml"
+          owner: strangelove
+          group: strangelove
+          mode: '0644'
+
+      - name: Run FreshRSS
+        community.docker.docker_compose_v2:
+          project_src: /opt/stacks/freshrss
+          state: present
+
+      # Part 12: Setup and Run Overleaf
+      - name: Copy docker-compose.yml Overleaf ke server
+        ansible.builtin.copy:
+          src: "../stacks/overleaf/docker-compose.yml"
+          dest: "/opt/stacks/overleaf/docker-compose.yml"
+          owner: strangelove
+          group: strangelove
+          mode: '0644'
+
+      - name: Run Overleaf
+        community.docker.docker_compose_v2:
+          project_src: /opt/stacks/overleaf
+          state: present
+
+      # Part 13: Setup and Run Caddy
       - name: Copy Caddy config file to server
         ansible.builtin.copy:
           src: "../stacks/caddy/{{ item }}"
