@@ -64,6 +64,9 @@
             - /opt/stacks/ollama
             - /opt/stacks/trilium
             - /opt/stacks/filebrowser
+            - /opt/stacks/qbittorrent
+            - /srv/qbittorrent/config
+            - /srv/filebrowser/files/Torrent
             - /srv/filebrowser/data
             - /srv/filebrowser/files
             - /srv/trilium/data
@@ -132,7 +135,21 @@
           project_src: /opt/stacks/filebrowser
           state: present
 
-      # Part 7: Setup and Run Caddy
+      # Part 8: Setup and Run qBittorrent
+      - name: Copy docker-compose.yml qBittorrent to server
+        ansible.builtin.copy:
+          src: "../stacks/qbittorrent/docker-compose.yml"
+          dest: "/opt/stacks/qbittorrent/docker-compose.yml"
+          owner: strangelove
+          group: strangelove
+          mode: '0644'
+
+      - name: Run qBittorrent
+        community.docker.docker_compose_v2:
+          project_src: /opt/stacks/qbittorrent
+          state: present
+
+      # Part 9: Setup and Run Caddy
       - name: Copy Caddy config file to server
         ansible.builtin.copy:
           src: "../stacks/caddy/{{ item }}"
