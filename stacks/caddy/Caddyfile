@@ -34,6 +34,11 @@
         reverse_proxy qbittorrent:8080
     }
 
+    @soulseek host soulseek.strangeware.duckdns.org
+    handle @soulseek {
+        reverse_proxy slskd:5030
+    }
+
     handle {
         respond "Service was not found" 404
     }
