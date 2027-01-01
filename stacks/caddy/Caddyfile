@@ -44,6 +44,16 @@
         reverse_proxy kavita:5000
     }
 
+    @news host news.strangeware.duckdns.org
+    handle @news {
+        reverse_proxy freshrss:80
+    }
+
+    @overleaf host overleaf.strangeware.duckdns.org
+    handle @overleaf {
+        reverse_proxy overleaf:80
+    }
+
     handle {
         respond "Service was not found" 404
     }
