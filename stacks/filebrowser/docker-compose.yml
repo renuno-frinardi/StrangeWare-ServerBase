@@ -1,0 +1,14 @@
+services:
+  filebrowser:
+    image: ghcr.io/gtsteffaniak/filebrowser:stable
+    container_name: filebrowser
+    restart: unless-stopped
+    volumes:
+      - /srv/filebrowser/files:/folder
+      - /srv/filebrowser/data:/home/filebrowser/data
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true
