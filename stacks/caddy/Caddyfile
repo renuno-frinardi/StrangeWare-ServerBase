@@ -39,6 +39,11 @@
         reverse_proxy slskd:5030
     }
 
+    @books host books.strangeware.duckdns.org
+    handle @books {
+        reverse_proxy kavita:5000
+    }
+
     handle {
         respond "Service was not found" 404
     }
