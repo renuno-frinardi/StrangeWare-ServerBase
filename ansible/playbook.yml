@@ -63,6 +63,9 @@
             - /opt/stacks/dashboard
             - /opt/stacks/ollama
             - /opt/stacks/trilium
+            - /opt/stacks/filebrowser
+            - /srv/filebrowser/data
+            - /srv/filebrowser/files
             - /srv/trilium/data
 
       # Part 4: Setup and Run Dashboard
@@ -94,7 +97,7 @@
           state: present
 
       # Part 6: Setup and Run LLM
-      - name: Copy docker-compose.yml Ollama ke server
+      - name: Copy docker-compose.yml Ollama to server
         ansible.builtin.copy:
           src: "../stacks/ollama/docker-compose.yml"
           dest: "/opt/stacks/ollama/docker-compose.yml"
@@ -102,9 +105,31 @@
           group: strangelove
           mode: '0644'
 
-      - name: Jalankan stack Ollama
+      - name: RUn Ollama
         community.docker.docker_compose_v2:
           project_src: /opt/stacks/ollama
+          state: present
+
+      # Part 7: Setup and Run FileBrowser Quantum
+      - name: Copy docker-compose.yml FileBrowser Quantum to server
+        ansible.builtin.copy:
+          src: "../stacks/filebrowser/docker-compose.yml"
+          dest: "/opt/stacks/filebrowser/docker-compose.yml"
+          owner: strangelove
+          group: strangelove
+          mode: '0644'
+
+      - name: Copy config.yaml FileBrowser Quantum to data folder
+        ansible.builtin.copy:
+          src: "../stacks/filebrowser/config.yaml"
+          dest: "/srv/filebrowser/data/config.yaml"
+          owner: strangelove
+          group: strangelove
+          mode: '0644'
+
+      - name: Run FileBrowser Quantum
+        community.docker.docker_compose_v2:
+          project_src: /opt/stacks/filebrowser
           state: present
 
       # Part 7: Setup and Run Caddy
