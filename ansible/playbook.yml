@@ -67,13 +67,18 @@
             - /opt/stacks/qbittorrent
             - /opt/stacks/slskd
             - /srv/slskd/app
+            - /opt/stacks/kavita/
+            - /srv/kavita/config
+            - /srv/qbittorrent/config
+            - /srv/filebrowser/data
+            - /srv/filebrowser/files
+            - /srv/filebrowser/files/Torrent
+            - /srv/filebrowser/files/Books/Manga
+            - /srv/filebrowser/files/Books/Books
+            - /srv/filebrowser/files/Books/Comics
             - /srv/filebrowser/files/Soulseek/downloads
             - /srv/filebrowser/files/Soulseek/incomplete
             - /srv/filebrowser/files/Music
-            - /srv/qbittorrent/config
-            - /srv/filebrowser/files/Torrent
-            - /srv/filebrowser/data
-            - /srv/filebrowser/files
             - /srv/trilium/data
 
       # Part 4: Setup and Run Dashboard
@@ -168,7 +173,21 @@
           project_src: /opt/stacks/slskd
           state: present
 
-      # Part 10: Setup and Run Caddy
+      # Part 10: Setup and
+      - name: Copy docker-compose.yml Kavita to server
+        ansible.builtin.copy:
+          src: "../stacks/kavita/docker-compose.yml"
+          dest: "/opt/stacks/kavita/docker-compose.yml"
+          owner: strangelove
+          group: strangelove
+          mode: '0644'
+
+      - name: Run Kavita
+        community.docker.docker_compose_v2:
+          project_src: /opt/stacks/kavita
+          state: present
+
+      # Part 11: Setup and Run Caddy
       - name: Copy Caddy config file to server
         ansible.builtin.copy:
           src: "../stacks/caddy/{{ item }}"
