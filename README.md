@@ -17,11 +17,28 @@ The structure of the project are devided into ansible task setup and stacks of t
 ├── README.md
 └── stacks                # docker-compose setup for each services
     ├── caddy
-    │   ├── Caddyfile
-    │   └── docker-compose.yml
-    └── dashboard
+    │   ├── Caddyfile
+    │   ├── docker-compose.yml
+    │   ├── Dockerfile
+    │   └── .example.env
+    ├── dashboard
+    │   └── docker-compose.yml
+    ├── filebrowser
+    │   ├── config.yaml
+    │   └── docker-compose.yml
+    ├── ollama
+    │   ├── docker-compose.yml
+    │   └── .example.env
+    ├── qbittorrent
+    │   └── docker-compose.yml
+    └── trilium
         └── docker-compose.yml
+
 ```
+
+## What services that are available?
+
+So far there are 6 services configured in this server setup, they are: Caddy, Homemade server Dashboard, Filebrowser Quantum, Ollama, and QBittorrent, and Trilium
 
 ## Installation
 
@@ -32,7 +49,6 @@ Make sure that you have deployed your debian machine and it is accessible throug
 git clone <repo-link>
 
 # 2. Customize the ansible/inventory.ini into your machine address and start the task
-cd StrangeWare-ServerBase/ansible
 ansible-playbook -i inventory.ini playbook.yml -K
 ```
 
