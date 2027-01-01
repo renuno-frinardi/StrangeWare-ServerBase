@@ -1,0 +1,21 @@
+services:
+  freshrss:
+    image: freshrss/freshrss:latest
+    container_name: freshrss
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Jakarta
+      - CRON_MIN=3,33
+    volumes:
+      - /srv/freshrss/data:/var/www/FreshRSS/data
+      - /srv/freshrss/extensions:/var/www/FreshRSS/extensions
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true
