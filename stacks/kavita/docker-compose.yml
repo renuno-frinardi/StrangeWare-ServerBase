@@ -1,0 +1,18 @@
+services:
+  kavita:
+    image: jvmilazz0/kavita:latest
+    container_name: kavita
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Jakarta
+    volumes:
+      - /srv/kavita/config:/kavita/config
+      - /srv/filebrowser/files/Books/Manga:/manga
+      - /srv/filebrowser/files/Books/Books:/books
+      - /srv/filebrowser/files/Books/Comics:/comics
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true
