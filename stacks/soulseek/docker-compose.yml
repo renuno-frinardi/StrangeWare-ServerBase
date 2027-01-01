@@ -1,0 +1,27 @@
+services:
+  slskd:
+    image: slskd/slskd:latest
+    container_name: slskd
+    restart: unless-stopped
+    user: "1000:1000"
+    env_file:
+      - .env
+    environment:
+      - TZ=Asia/Jakarta
+      - SLSKD_REMOTE_CONFIGURATION=true
+      - SLSKD_DOWNLOADS_DIR=/downloads
+      - SLSKD_INCOMPLETE_DIR=/incomplete
+      - SLSKD_SHARED_DIR=/music
+    volumes:
+      - /srv/slskd/app:/app
+      - /srv/filebrowser/files/Soulseek/downloads:/downloads
+      - /srv/filebrowser/files/Soulseek/incomplete:/incomplete
+      - /srv/filebrowser/files/Music:/music:ro
+    ports:
+      - "50300:50300/tcp"
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    external: true
