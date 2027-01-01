@@ -29,6 +29,11 @@
         reverse_proxy filebrowser:80
     }
 
+    @torrent host torrent.strangeware.duckdns.org
+    handle @torrent {
+        reverse_proxy qbittorrent:8080
+    }
+
     handle {
         respond "Service was not found" 404
     }
